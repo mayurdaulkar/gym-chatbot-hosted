@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Body Fitness Zone</title>
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+  <style>
+:root {
+	--chat--color-primary: #10b981; /* Emerald green */
+	--chat--color-primary-shade-50: #3b82f6; /* Hover blue */
+	--chat--color-primary-shade-100: #2563eb; /* Deep blue */
+	--chat--color-secondary: #2563eb; /* Replaces sea green with deep blue */
+	--chat--color-secondary-shade-50: #1e40af; /* Deeper blue */
+	--chat--color-white: #ffffff;
+	--chat--color-light: #f9fafb; /* Light gray */
+	--chat--color-light-shade-50: #e5e7eb; 
+	--chat--color-light-shade-100: #d1d5db;
+	--chat--color-medium: #9ca3af; 
+	--chat--color-dark: #f7e8c2; /* Chat header golden */
+	--chat--color-disabled: #6b7280;
+	--chat--color-typing: #1f2937;
+
+	--chat--spacing: 1rem;
+	--chat--border-radius: 0.8rem;
+	--chat--transition-duration: 0.5s;
+
+	--chat--window--width: 320px;
+	--chat--window--height: 500px;
+	--chat--header-height: auto;
+	--chat--header--padding: var(--chat--spacing);
+	--chat--header--background: var(--chat--color-dark);
+	--chat--header--color: var(--chat--color-white);
+	--chat--header--border-top: none;
+	--chat--header--border-bottom: none;
+	--chat--heading--font-size: 1em;
+	--chat--subtitle--font-size: inherit;
+	--chat--subtitle--line-height: 1.8;
+
+	--chat--textarea--height: 100px;
+
+	--chat--message--font-size: 1rem;
+	--chat--message--padding: var(--chat--spacing);
+	--chat--message--border-radius: var(--chat--border-radius);
+	--chat--message-line-height: 1.8;
+	--chat--message--bot--background: #ffffff;
+	--chat--message--bot--color: #1f2937;
+	--chat--message--bot--border: none;
+	--chat--message--user--background: var(--chat--color-primary);
+	--chat--message--user--color: var(--chat--color-white);
+	--chat--message--user--border: none;
+	--chat--message--pre--background: rgba(0, 0, 0, 0.05);
+
+	--chat--toggle--background: var(--chat--color-primary);
+	--chat--toggle--hover--background: var(--chat--color-primary-shade-50);
+	--chat--toggle--active--background: var(--chat--color-primary-shade-100);
+	--chat--toggle--color: var(--chat--color-white);
+	--chat--toggle--size: 64px;
+}
+    :root{
+      --bg:#faf9f7; --card:#ffffff; --ink:#1f2937; --muted:#6b7280;
+      --brand:#111827; --ring:#e5e7eb; --shadow:0 8px 24px rgba(0,0,0,.06);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .page{max-width:1400px;margin:0 auto}
+    header{
+      background:linear-gradient(180deg,#f7e8c2, #20B2AA);
+      padding:16px 18px;border-bottom:1px solid var(--ring);
+    }
+    .top{display:flex;align-items:center;gap:14px;max-width:1400px;margin:0 auto}
+    .logo{width:56px;height:56px;border-radius:12px;background:#fff;border:1px solid var(--ring);display:flex;align-items:center;justify-content:center;font-weight:800}
+    .brand h1{font-size:clamp(20px,3.6vw,28px);margin:0}
+    .brand p{margin:2px 0 0 0;color:#3f3f46}
+
+    /* 3-column layout */
+    .layout{display:grid;gap:18px;padding:18px;grid-template-columns: 1fr;}
+    @media (min-width: 1100px){
+      .layout{grid-template-columns: 260px minmax(0,1fr) 320px; align-items:start}
+    }
+
+    /* Left sidebar */
+    .left{display:flex;flex-direction:column;gap:14px}
+    .panel{background:var(--card);border:1px solid var(--ring);border-radius:14px;box-shadow:var(--shadow)}
+    .panel .p{padding:12px 14px}
+    .socials a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ring)}
+    .socials a:last-child{border-bottom:none}
+    .badge{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ring);background:#fff}
+
+    /* Feed */
+    .feed-title{margin:0 0 8px 0;border-bottom:2px solid var(--ring);padding-bottom:6px;font-size:20px}
+    .feed{display:grid;grid-template-columns:1fr;gap:18px}
+    @media (min-width:740px){ .feed{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    .card{background:var(--card);border:1px solid var(--ring);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+    .thumb{width:100%;height:220px;object-fit:cover;background:#f3f4f6;display:block}
+    .content{padding:12px 14px 14px}
+    .date{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:8px}
+    .content p{margin:8px 0}
+
+    /* Right sidebar */
+    .right .block{margin-bottom:14px}
+    .block h3{margin:0;padding:12px 14px;border-bottom:1px solid var(--ring);font-size:18px}
+    .block .p{padding:12px 14px}
+    .list{list-style:none;margin:0;padding:0}
+    .list li{margin:6px 0}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--ring);text-align:left}
+    th{background:#f9fafb}
+
+    footer{margin:20px 0 30px;text-align:center;color:var(--muted);font-size:14px}
+    .chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#fff7ed;border:1px solid #ffedd5;color:#9a3412;font-size:12px;margin-left:6px;vertical-align:middle;}
+    
+
+  </style>
+</head>
+<body>
+  <header>
+          <div class="top">
+        <div class="logo">BFZ</div>
+        <div class="brand">
+          <h1>Body Fitness Zone</h1>
+          <p>We help you achieve your fitness goals. Building a strong masculine physique.</p>
+        </div>
+      </div>
+  </header>
+
+  <div class="page">
+    <main class="layout">
+      <!-- Left Sidebar -->
+      <aside class="left">
+        <div class="panel">
+          <div class="p" style="display:flex;align-items:center;gap:12px">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=120&auto=format&fit=crop" alt="Gym logo" style="width:56px;height:56px;border-radius:12px;border:1px solid var(--ring);object-fit:cover" referrerpolicy="no-referrer">
+            <div>
+              <div style="font-weight:700">Body Fitness Zone</div>
+              <div style="font-size:13px;color:var(--muted)">Steevan's</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="p" style="font-weight:700">Share</div>
+          <div class="socials">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://wa.me/9327937663" target="_blank" rel="noopener">
+              <span class="badge" style="background:#1877f2;color:white;font-weight:bold;">f</span> Facebook
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://wa.me/9327937663" target="_blank" rel="noopener">
+              <span class="badge" style="background:#0077b5;color:white;font-weight:bold;">in</span> LinkedIn
+            </a>
+            <a href="https://api.whatsapp.com/send?text=Body%20Fitness%20Zone%20https://wa.me/9327937663" target="_blank" rel="noopener">
+              <span class="badge" style="background:#25d366;color:white;font-weight:bold;">WA</span> WhatsApp
+            </a>
+            <a href="https://t.me/share/url?url=https://wa.me/9327937663&text=Body%20Fitness%20Zone" target="_blank" rel="noopener">
+              <span class="badge" style="background:#0088cc;color:white;font-weight:bold;">TG</span> Telegram
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Feed -->
+      <section>
+        <h2 class="feed-title">Posts</h2>
+        <div class="feed">
+          <!-- 21/07/2025 -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop"
+                 alt="Gym workout"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">21/07/2025</div>
+              <p>We’ve all been there 😅 Dragging ourselves to the gym like 🐭... But walking out like a champ 🏆💪</p>
+              <p>Join Steevan's Body Fitness Zone – where every workout feels worth it! <span class="chip">Silvassa</span></p>
+              <p>📞 93279 37663 · 76001 06333 · 70164 72080</p>
+            </div>
+          </article>
+
+          <!-- 18/07/2025 -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?q=80&w=1200&auto=format&fit=crop"
+                 alt="Healthy lifestyle and training"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">18/07/2025</div>
+              <p>🍔 Cravings: 1 · 🏋 Gains: 0 — unless you join us and flip the score 💥</p>
+              <p>What’s your biggest struggle—weights or willpower?</p>
+              <p>📍 ND Commercial Complex, Silvassa · 📞 93279 37663 · 76001 06333 · 70164 72080</p>
+            </div>
+          </article>
+
+          <!-- 16/07/2025 Offer -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1583454110551-21f2fa2f8f51?q=80&w=1200&auto=format&fit=crop"
+                 alt="Gym offer"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">16/07/2025</div>
+              <p><strong>💪 MONSOON FITNESS OFFER</strong> — Get Fit This Season with Steevan’s Body Fitness Zone!</p>
+              <p>✅ 50% OFF on Membership · ✅ Plus 1 Month FREE</p>
+              <p>📍 N D Commercial Complex, 3rd Floor, Near Char Rasta, Silvassa, DNH – 396230 · 📞 9327937663 · 7600106333 · 7016472080</p>
+              <p><em>Limited Time Only — Don’t Miss Out!</em></p>
+            </div>
+          </article>
+
+          <!-- 16/07/2025 Tips -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1518600578639-68ea019f77c2?q=80&w=1200&auto=format&fit=crop"
+                 alt="Strength training"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1517630800677-932d836ab680?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1517630800677-932d836ab680?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">16/07/2025</div>
+              <p>Muscle isn’t just for looks — it’s a fat‑burning machine even at rest! 🔥</p>
+              <p>Train smart, lift heavy, and level up with us at Steevan’s Body Fitness Zone 🏋‍♀✨</p>
+              <p>📞 93279 37663 · 76001 06333 · 70164 72080 · 📍 ND Commercial Complex, Silvassa</p>
+            </div>
+          </article>
+
+          <!-- 15/07/2025 Join -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1594737625785-c6683fc5b9b1?q=80&w=1200&auto=format&fit=crop"
+                 alt="Gym motivation"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">15/07/2025</div>
+              <p>🎯 Join the Zone. Be unstoppable. 🏋‍♂✨</p>
+              <p>📍 N D Commercial Complex, 3rd Floor, Near Char Rasta, Silvassa, DNH - 396230 · 📞 9327937663 · 7600106333 · 7016472080</p>
+            </div>
+          </article>
+
+          <!-- 15/07/2025 No Reps Wasted -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1200&auto=format&fit=crop"
+                 alt="Training results"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1594737625785-c6683fc5b9b1?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1594737625785-c6683fc5b9b1?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">15/07/2025</div>
+              <p><strong>NO REPS WASTED, ONLY RESULTS GAINED!</strong> Every rep brings you closer to a healthier, happier you.</p>
+              <p>📞 9327937663 · 7600106333 · 7016472080 · 📍 N D Commercial Complex, 3rd Floor, Near Char Rasta, Silvassa, DNH – 396230</p>
+            </div>
+          </article>
+
+          <!-- 15/07/2025 Monsoon Gains (new image) -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?q=80&w=1200&auto=format&fit=crop"
+                 alt="Monsoon gains dumbbells"
+                 onerror="this.onerror=function(){this.onerror=function(){this.src='https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1200&auto=format&fit=crop'};">
+            <div class="content">
+              <div class="date">15/07/2025</div>
+              <p>💥 MONSOON GAINS LOADING... 💪🌧  <strong>50% OFF + 1 MONTH FREE</strong> on memberships.</p>
+              <p>📍 N D Commercial Complex, 3rd Floor, Near Char Rasta, Silvassa, DNH – 396230 · 📞 9327937663 · 7600106333 · 7016472080</p>
+            </div>
+          </article>
+
+          <!-- 15/07/2025 Balanced training -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1200&auto=format&fit=crop"
+                 alt="Cardio and weights"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">15/07/2025</div>
+              <p>Cardio burns calories 🔥 · Weights build strength 💪 — truth is, you need both.</p>
+              <p>🧠 Train smart. Train balanced. Join Steevan’s Body Fitness Zone.</p>
+              <p>📞 93279 37663 · 76001 06333 · 70164 72080</p>
+            </div>
+          </article>
+
+          <!-- 11/07/2025 Question -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop"
+                 alt="Leg day vs running"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1594737625785-c6683fc5b9b1?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1594737625785-c6683fc5b9b1?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">11/07/2025</div>
+              <p>What burns more calories? 🔥 A – 30‑min run · 🔥 B – Brutal Leg Day. Comment your answer! 😅💥</p>
+              <p>🏋‍♂ Join the challenge at Steevan’s Body Fitness Zone</p>
+              <p>📞 93279 37663 · 76001 06333 · 70164 72080 · 📍 3rd Floor, ND Commercial Complex, Silvassa</p>
+            </div>
+          </article>
+
+          <!-- 10/07/2025 Guru Purnima (new teacher/guru photo) -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1200&auto=format&fit=crop"
+                 alt="Teacher / Guruji blessing"
+                 onerror="this.onerror=function(){this.onerror=function(){this.src='https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1518609878373-06d740f60d8b?q=80&w=1200&auto=format&fit=crop'};">
+            <div class="content">
+              <div class="date">10/07/2025</div>
+              <p>🌕 <strong>Happy Guru Purnima!</strong> Honour the ones who guide us — mentally, spiritually, and physically. Celebrate by investing in your health and fitness 💪</p>
+              <p>📍 N D Commercial Complex, 3rd Floor, Near Char Rasta, Silvassa, DNH – 396230 · 📞 9327937663 · 7600106333 · 7016472080</p>
+            </div>
+          </article>
+
+          <!-- 10/07/2025 Discount Blast (new image) -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1200&auto=format&fit=crop"
+                 alt="Discount blast workout"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">10/07/2025</div>
+              <p>💪 MONSOON FITNESS BLAST! Get drenched in <strong>DISCOUNTS</strong> this rainy season.</p>
+              <p>🔥 PHASE 1: 55% OFF + 1 Month FREE · 🔥 PHASE 2: 45% OFF</p>
+              <p>📍 N D Commercial Complex, 3rd Floor, Near Char Rasta, Silvassa, DNH - 396230 · 📞 9327937663 · 7600106333 · 7016472080</p>
+            </div>
+          </article>
+
+          <!-- 09/07/2025 You vs You -->
+          <article class="card">
+            <img class="thumb" referrerpolicy="no-referrer"
+                 src="https://images.unsplash.com/photo-1571732072185-7b38d7bbf3f4?q=80&w=1200&auto=format&fit=crop"
+                 alt="You vs you"
+                 onerror="this.onerror=function(){this.src='https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop'}; this.src='https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop';">
+            <div class="content">
+              <div class="date">09/07/2025</div>
+              <p>✨ Don’t Just Exist — <strong>DOMINATE!</strong> Every rep. Every drop of sweat. It’s YOU vs YOU.</p>
+              <p>Turn the grind into greatness at Steevan’s Body Fitness Zone. <em>STAY FIT. NOT STILL.</em></p>
+              <p>📞 9327937663 · 7600106333 · 7016472080 · 📍 ND Commercial Complex, 3rd Floor, Near Char Rasta, Silvassa, DNH – 396230</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Right Sidebar -->
+      <aside class="right">
+        <div class="panel block">
+          <h3>Location</h3>
+          <div class="p">
+            Silvassa — N D Commercial Complex, 3rd Floor, Near Char Rasta, DNH – 396230
+            <div style="margin-top:10px">
+              <a href="https://maps.google.com/?q=N%20D%20Commercial%20Complex%20Silvassa" target="_blank" rel="noopener" style="display:inline-block;padding:8px 12px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font-weight:600">Open in Google Maps</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel block">
+          <h3>Category</h3>
+          <div class="p">Gym / Physical Fitness Center</div>
+        </div>
+
+        <div class="panel block">
+          <h3>Contact</h3>
+          <div class="p">
+            <ul class="list">
+              <li>📞 +91 93279 37663</li>
+              <li>📞 +91 76001 06333</li>
+              <li>📞 +91 70164 72080</li>
+              <li>🌐 <a href="https://wa.me/9327937663" target="_blank" rel="noopener">https://wa.me/9327937663</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel block">
+          <h3>Opening Hours</h3>
+          <div class="p" style="padding:0">
+            <table>
+              <thead><tr><th>Day</th><th>Hours</th></tr></thead>
+              <tbody>
+                <tr><td>Monday</td><td>5am - 11pm</td></tr>
+                <tr><td>Tuesday</td><td>5am - 11pm</td></tr>
+                <tr><td>Wednesday</td><td>5am - 11pm</td></tr>
+                <tr><td>Thursday</td><td>5am - 11pm</td></tr>
+                <tr><td>Friday</td><td>5am - 11pm</td></tr>
+                <tr><td>Saturday</td><td>5am - 11pm</td></tr>
+                <tr><td>Sunday</td><td>6am - 10am, 6pm - 9pm</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>© 2025 Body Fitness Zone. All rights reserved.</footer>
+  </div>
+</body>
+
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+createChat({
+	webhookUrl: 'http://localhost:5678/webhook/52ec1e5a-0002-44c6-ae37-df360fcef825/chat',
+	webhookConfig: {
+		method: 'POST',
+		headers: {}
+	},
+	target: '#n8n-chat',
+	mode: 'window',
+	chatInputKey: 'chatInput',
+	chatSessionKey: 'sessionId',
+	loadPreviousSession: true,
+	metadata: {},
+	showWelcomeScreen: false,
+	defaultLanguage: 'en',
+	initialMessages: [
+		'',
+		"Steevan's bot here. How can I assist you today?"
+	],
+	i18n: {
+		en: {
+			title: 'BeastMode Assistant here👋',
+			subtitle: "Start a chat. We're here to help you 24/7.",
+			footer: '',
+			getStarted: 'New Conversation',
+			inputPlaceholder: 'Ask me anything about workouts, timings, or offers..',
+		},
+	},
+
+	enableStreaming: false,
+});
+</script>
+
+</html>
